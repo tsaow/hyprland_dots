@@ -1,0 +1,106 @@
+{
+  "reload_style_on_change": true,
+  "layer": "top",
+  "position": "top",
+  "height": 30,
+  "spacing": 6,
+
+  "modules-left": ["custom/launcher"],
+  "modules-center": ["hyprland/workspaces"],
+  "modules-right": [
+    "tray",
+    "bluetooth",
+    "network",
+    "pulseaudio",
+    "backlight",
+    "clock",
+    "battery",
+    "custom/powermenu"
+  ],
+
+  // Hyprland modules
+  // ~/.config/waybar/config.jsonc
+  "hyprland/workspaces": {
+    "on-click": "activate",
+    "format": "{name}",          // use numbers/names instead of icon glyphs
+    "active-only": false,
+    "sort-by-number": true
+  },
+  "custom/launcher": {
+    "format": "", // Font Awesome search icon
+    "tooltip": false,
+    "on-click": "wofi --show drun"
+  },
+
+  "hyprland/window": {
+    "format": "{class}",
+    "max-length": 40
+  },
+
+  // System modules
+  "network": {
+    "format-wifi": "   {essid}",
+    "format-disconnected": "Wi-Fi ⚠",
+    "on-click": "nm-connection-editor"
+  },
+
+
+  "pulseaudio": {
+    "format": "{icon}   {volume}%",
+    "format-muted": "",
+    "format-icons": ["","",""],
+    "on-click": "pactl set-sink-mute @DEFAULT_SINK@ toggle",
+    "on-scroll-up": "pactl set-sink-volume @DEFAULT_SINK@ +5%",
+    "on-scroll-down": "pactl set-sink-volume @DEFAULT_SINK@ -5%"
+  },
+
+  "backlight": {
+    "device": "intel_backlight",
+    "format": " {percent}%"
+  },
+
+  // Combined battery (UPower DisplayDevice)
+  "battery": {
+    "format": "{icon}  {capacity}%",
+    "format-icons": ["","","","",""],
+    "states": { "warning": 20, "critical": 10 }
+  },
+
+  // Internal battery
+  "battery#bat0": {
+    "bat": "BAT0",
+    "format": "BAT0 {capacity}% {icon}",
+    "format-icons": ["","","","",""],
+    "states": { "warning": 20, "critical": 10 }
+  },
+
+  // Removable/secondary battery
+  "battery#bat1": {
+    "bat": "BAT1",
+    "format": "BAT1 {capacity}% {icon}",
+    "format-icons": ["","","","",""],
+    "states": { "warning": 20, "critical": 10 }
+  },
+
+  "bluetooth": {
+    "format": "",
+    "format-connected": " {num_connections}",
+    "tooltip": true
+  },
+
+  "tray": {
+    "icon-size": 16,
+    "spacing": 8
+  },
+
+
+  "clock": {
+    "format": "  {:%Y-%m-%d %H:%M}",
+    "tooltip-format": "{:%A, %B %d %H:%M:%S}"
+  },
+  "custom/powermenu": {
+    "format": "⏻",
+    "tooltip": false,
+    "on-click": "~/.config/waybar/power.sh"
+  }
+}

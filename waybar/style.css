@@ -1,0 +1,155 @@
+/* ===== Catppuccin-ish (Mocha) for Waybar ===== */
+
+/* Global */
+* {
+  border: none;
+  border-radius: 0;
+  font-family: "JetBrainsMono Nerd Font", "Inter", "Noto Sans", "DejaVu Sans", sans-serif;
+  font-size: 12px;
+  min-height: 0;
+  color: #cdd6f4; /* text */
+}
+
+/* Bar container */
+window#waybar {
+  background: rgba(30, 30, 46, 0.92);
+  margin: 6px 8px;
+  border: 2px solid #89b4fa; /* accent */
+  border-radius: 10px;
+}
+
+/* Layout spacing */
+.modules-left, .modules-center, .modules-right {
+  margin: 0 6px;
+}
+.modules-left > * , .modules-center > * , .modules-right > * {
+  margin: 0 6px;
+}
+
+/* “Pill” modules */
+#tray, #bluetooth, #network, #pulseaudio, #backlight, #battery, #clock, #cpu, #memory, #temperature {
+  padding: 4px 10px;
+  background: transparent;
+  border-radius: 8px;
+}
+#tray:hover, #bluetooth:hover, #network:hover, #pulseaudio:hover,
+#backlight:hover, #battery:hover, #clock:hover, #cpu:hover, #memory:hover, #temperature:hover {
+  background: #313244; /* surface */
+}
+
+/* -------- Workspaces: safe + centered -------- */
+#workspaces {
+  padding: 0;
+  margin: 0;
+}
+
+#workspaces button {
+  margin: 0 3px;
+  min-width: 28px;     /* equal width for all buttons */
+  min-height: 22px;    /* equal height */
+  padding: 0;
+  border-radius: 10px; /* pill shape */
+  background: transparent;
+  color: #a6adc8;
+  border: none;
+}
+
+/* reset children (labels/images) so no hidden offsets */
+#workspaces button label,
+#workspaces button image {
+  margin: 0;
+  padding: 0;
+}
+
+#custom-launcher {
+  padding: 0 8px;       /* add spacing left/right */
+  margin-left: 0px;    /* push it right */
+  margin-right: 0px;   /* push it left */
+  font-size: 16px;      /* adjust icon size */
+}
+#custom-powermenu {
+  padding: 0 8px;       /* add spacing left/right */
+}
+
+
+/* hover */
+#workspaces button:hover {
+  background: #313244;
+  color: #cdd6f4;
+}
+
+/* active */
+#workspaces button.active {
+  background: #89b4fa; /* accent */
+  color: #1e1e2e;
+  font-weight: 700;
+}
+
+/* urgent */
+#workspaces button.urgent {
+  background: #f38ba8; /* crit */
+  color: #1e1e2e;
+}
+
+
+
+/* Battery states */
+#battery.warning  { color: #f9e2af; } /* warn */
+#battery.critical { color: #f38ba8; } /* crit */
+#battery.charging { color: #a6e3a1; } /* ok */
+
+/* Audio emphasis when muted */
+#pulseaudio.muted { color: #a6adc8; opacity: 0.8; }
+
+/* Network down */
+#network.disconnected { color: #f38ba8; }
+
+/* Force tray icons to inherit text color */
+#tray * { color: inherit; }
+#tray > .nm-applet {
+  opacity: 0;
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+}
+
+/* Tooltips */
+tooltip {
+  background: #313244;
+  color: #cdd6f4;
+  border: 1px solid #89b4fa;
+  border-radius: 8px;
+}
+tooltip label { color: #cdd6f4; }
+
+/* Safe separators */
+.modules-right > * {
+  padding-right: 10px;
+  margin-right: 6px;
+  border-right: 1px solid rgba(49, 50, 68, 0.8);
+}
+.modules-right > *:last-child {
+  border-right: none;
+  margin-right: 0;
+  padding-right: 0;
+}
+
+/* Tighter icon-text spacing */
+label, image {
+  padding-left: 2px;
+  padding-right: 2px;
+}
+
+/* Tighter icon–text spacing */
+label, image {
+  padding-left: 2px;
+  padding-right: 2px;
+}
+
+/* Vertical breathing room (replace the old line-height rule) */
+#clock, #battery, #network, #pulseaudio, #bluetooth, #tray {
+  padding-top: 2px;
+  padding-bottom: 2px;
+}
+
